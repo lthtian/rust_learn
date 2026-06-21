@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Debug (LLDB)",
+            "cargo": {
+                "args": ["build", "--bin=second_step", "--package=second_step"],
+                "filter": {
+                    "name": "second_step",
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "type": "cppvsdbg",
+            "request": "launch",
+            "name": "Debug (Windows)",
+            "program": "${workspaceFolder}/target/debug/second_step.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "console": "externalTerminal",
+            "preLaunchTask": "cargo build"
+        }
+    ]
+}
